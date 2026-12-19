@@ -1,0 +1,13 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest pandas numpy requests scikit-learn
+      - run: python -m pytest ml/tests -q
+      - run: python -m py_compile backend/functions/main.py pipelines/ingest_hourly.py pipelines/spark_transform.py ml/src/*.py

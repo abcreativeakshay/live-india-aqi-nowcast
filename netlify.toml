@@ -1,0 +1,9 @@
+# Netlify alternative to Vercel — same static frontend.
+[build]
+  publish = "frontend"
+  command = "echo 'static site, no build step'"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"

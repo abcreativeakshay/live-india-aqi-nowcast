@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Live India AQI Nowcast — Air quality, forecast hourly</title>
+<meta name="description" content="Live Indian AQI for 10 cities with PM2.5 nowcast, health advice and CPCB station readings. Big Data + ML project by Akshay Biradar." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Live India AQI Nowcast</h1>
+    <p class="sub">Hourly air quality for 10 Indian cities · PM2.5 forecast · health advice</p>
+    <p class="meta" id="updated">Loading live data…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Cities right now</h2>
+    <div id="cityGrid" class="grid"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 id="detailTitle">City detail</h2>
+      <select id="citySelect" aria-label="Select city"></select>
+    </div>
+    <div id="detailStats" class="stats"></div>
+    <canvas id="chart" width="960" height="320"></canvas>
+    <p class="note">PM2.5 (µg/m³): last 48 hours and next 24 hours. Dashed line = CPCB Moderate limit (60 µg/m³ PM2.5).</p>
+    <div id="advice" class="advice"></div>
+  </section>
+
+  <section class="panel">
+    <h2>CPCB station readings</h2>
+    <div id="stations"><p class="note">Loading station data…</p></div>
+  </section>
+
+  <section class="panel">
+    <h2>How it works</h2>
+    <p>Hourly pollutant and weather data are ingested into a partitioned lakehouse,
+    transformed with Spark, and used to train LightGBM models that nowcast PM2.5
+    at +6h and +24h. A scheduled Firebase Cloud Function stores hourly snapshots
+    in Firestore; this frontend is deployed on Vercel/Netlify and reads live data
+    with a direct-API fallback so it never shows a blank page.</p>
+    <p class="note">Sources: Open-Meteo Air Quality API (CAMS model), CPCB stations via
+    data.gov.in. AQI shown is the Indian NAQI particulate estimate — see the GitHub
+    repo for method, metrics and limitations.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Built by Akshay Biradar · AI/ML + Big Data portfolio project ·
+  <a href="https://github.com/abcreativeakshay/live-india-aqi-nowcast">GitHub</a></p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

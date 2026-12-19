@@ -1,0 +1,1 @@
+{"firestore":{"indexes":"backend/firestore.indexes.json","rules":"backend/firestore.rules"},"functions":[{"codebase":"default","runtime":"python312","source":"backend/functions"}]}

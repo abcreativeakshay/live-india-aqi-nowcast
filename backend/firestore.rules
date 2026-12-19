@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Public read for the dashboard; writes only from Cloud Functions
+// (Admin SDK bypasses rules). No client writes, ever.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /cities/{city} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /aqi_snapshots/{snapshot} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "trained_at_utc": "2026-12-19T05:52:50.889331+00:00",
+  "cities": [
+    "Pune",
+    "Delhi",
+    "Mumbai",
+    "Bengaluru",
+    "Chennai",
+    "Hyderabad",
+    "Kolkata",
+    "Ahmedabad",
+    "Lucknow",
+    "Jaipur"
+  ],
+  "past_days": 60,
+  "rows_total": 14520,
+  "test_window": "last 7 days before 2026-12-19 11:00:00",
+  "target": "PM2.5 ug/m3",
+  "results": [
+    {
+      "horizon_hours": 6,
+      "model": "LightGBM",
+      "train_rows": 12350,
+      "test_rows": 1630,
+      "mae": 12.25,
+      "rmse": 18.03,
+      "persistence_mae": 19.73,
+      "persistence_rmse": 30.71,
+      "mae_improvement_pct_vs_persistence": 37.9
+    },
+    {
+      "horizon_hours": 24,
+      "model": "LightGBM",
+      "train_rows": 12350,
+      "test_rows": 1450,
+      "mae": 19.02,
+      "rmse": 28.42,
+      "persistence_mae": 20.69,
+      "persistence_rmse": 31.22,
+      "mae_improvement_pct_vs_persistence": 8.1
+    }
+  ]
+}

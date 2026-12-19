@@ -1,0 +1,1 @@
+{"fieldOverrides":[],"indexes":[{"collectionGroup":"aqi_snapshots","fields":[{"fieldPath":"city","order":"ASCENDING"},{"fieldPath":"time_ist","order":"DESCENDING"}],"queryScope":"COLLECTION"}]}
