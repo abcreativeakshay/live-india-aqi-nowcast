@@ -27,3 +27,10 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border)}
 footer{padding:28px 16px;color:var(--muted);font-size:.9rem}
 a{color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.controls button{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer}
+.controls button:hover,.card:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.why{color:var(--muted);margin-top:10px;line-height:1.5}
+body.large-text{font-size:19px}
+body.large-text .card .aqi{font-size:2.4rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}

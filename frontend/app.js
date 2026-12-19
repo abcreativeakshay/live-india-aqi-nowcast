@@ -47,6 +47,43 @@ function indianAqi(pm25, pm10) {
   return { aqi, category, color, advice, dominant };
 }
 
+/* Human-Centered Technology layer: the same AQI number means different
+   things to different people. Advice is personalised by who is asking,
+   written in plain language, and always explains WHY (dominant
+   pollutant + what it does), not just a colour. */
+const GROUP_ADVICE = {
+  everyone: aqi => aqi <= 100 ? "Normal outdoor activity is fine."
+    : aqi <= 200 ? "Reduce long or heavy outdoor exertion; take breaks indoors."
+    : aqi <= 300 ? "Avoid prolonged outdoor exertion. Consider a well-fitted N95 mask outside."
+    : "Stay indoors as much as possible, keep windows closed, use a purifier if available.",
+  children: aqi => aqi <= 50 ? "Safe for outdoor play."
+    : aqi <= 100 ? "Outdoor play is okay; watch for coughing or wheezing."
+    : aqi <= 200 ? "Shorten outdoor play; prefer indoor activities for school sports."
+    : "Keep children indoors. No outdoor sports or playground time today.",
+  elderly: aqi => aqi <= 100 ? "Gentle walks are fine; avoid busy roads."
+    : aqi <= 200 ? "Shorten morning walks; walk away from traffic."
+    : "Avoid outdoor walks today. Keep medicines handy and windows closed.",
+  sensitive: aqi => aqi <= 50 ? "Normal activity; keep your inhaler/medication with you as usual."
+    : aqi <= 100 ? "You may feel symptoms earlier than others — reduce exertion if you do."
+    : aqi <= 200 ? "Avoid outdoor exertion. Follow your doctor's action plan if symptoms start."
+    : "Stay indoors, windows closed. Seek medical help promptly if breathing worsens.",
+  outdoor: aqi => aqi <= 100 ? "Normal work/training is fine; hydrate well."
+    : aqi <= 200 ? "Take indoor breaks every hour; a well-fitted N95 helps during heavy work."
+    : aqi <= 300 ? "Reschedule heavy outdoor work/training if possible; N95 mask strongly advised."
+    : "Avoid heavy outdoor work/training. If unavoidable, N95 mask and frequent indoor breaks."
+};
+let adviceGroup = "everyone";
+
+function whyText(a, pm25, pm10) {
+  if (a.aqi === null) return "";
+  const what = a.dominant === "PM2.5"
+    ? "PM2.5 particles are so small they can enter the lungs and bloodstream"
+    : "PM10 particles irritate the nose, throat and airways";
+  return `Why AQI ${a.aqi}? ${a.dominant} is the main pollutant right now `
+    + `(PM2.5 ${Math.round(pm25)} µg/m³, PM10 ${Math.round(pm10)} µg/m³). ${what}, `
+    + `which is why the guidance above is stricter for children, older adults and people with asthma or heart conditions.`;
+}
+
 async function fetchCity(city, pastDays = 2, forecastDays = 2) {
   const url = "https://air-quality-api.open-meteo.com/v1/air-quality"
     + `?latitude=${city.lat}&longitude=${city.lon}`
@@ -136,7 +173,9 @@ async function renderDetail() {
     <div><b style="color:${a6.color}">${a6.aqi ?? "—"}</b><span>AQI in 6h (forecast)</span></div>
     <div><b>${plus24 !== undefined ? Math.round(plus24) : "—"}</b><span>PM2.5 µg/m³ in 24h</span></div>
     <div><b>${a.dominant ?? "—"}</b><span>dominant pollutant</span></div>`;
-  document.getElementById("advice").textContent = a.advice;
+  document.getElementById("advice").textContent =
+    a.advice + " " + (GROUP_ADVICE[adviceGroup] ? GROUP_ADVICE[adviceGroup](a.aqi ?? 0) : "");
+  document.getElementById("why").textContent = whyText(a, h.pm2_5[i], h.pm10[i]);
   const start = Math.max(0, i - 47), end = Math.min(h.time.length, i + 25);
   drawChart(h.time.slice(start, end), h.pm2_5.slice(start, end), i - start);
   renderStations(city.name);
@@ -167,6 +206,13 @@ async function init() {
   });
   select.value = selected;
   select.onchange = () => { selected = select.value; renderDetail(); };
+  const groupSelect = document.getElementById("groupSelect");
+  groupSelect.onchange = () => { adviceGroup = groupSelect.value; renderDetail(); };
+  const textBtn = document.getElementById("textSizeBtn");
+  textBtn.onclick = () => {
+    const large = document.body.classList.toggle("large-text");
+    textBtn.setAttribute("aria-pressed", String(large));
+  };
   document.getElementById("updated").textContent =
     "Live · updated " + new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST · refreshes hourly";
   await renderGrid();

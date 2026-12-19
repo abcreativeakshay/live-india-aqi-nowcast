@@ -61,7 +61,18 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) ·
 [docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md) ·
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) ·
-[docs/ROADMAP.md](docs/ROADMAP.md)
+[docs/ROADMAP.md](docs/ROADMAP.md) ·
+[docs/HUMAN_CENTERED_TECHNOLOGY.md](docs/HUMAN_CENTERED_TECHNOLOGY.md)
+
+## Human-Centered Technology
+
+Akshay's minor is Human-Centered Technology, and it shapes this product:
+personalised advice by group (children, older adults, asthma/heart
+patients, outdoor workers), a plain-language "Why this AQI?"
+explanation, accessibility (larger text, keyboard focus, screen-reader
+live region, colour never the only signal), and transparent limits
+next to every number. See
+[docs/HUMAN_CENTERED_TECHNOLOGY.md](docs/HUMAN_CENTERED_TECHNOLOGY.md).
 
 ## Tech stack
 

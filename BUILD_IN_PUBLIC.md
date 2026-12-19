@@ -36,3 +36,9 @@ Delhi AQI 132 (Moderate).
 
 **Next:** public GitHub repo → push → deploy frontend (Vercel/Netlify)
 → create Firebase project → deploy backend → launch post.
+
+**Update (same day):** Public repo created and code pushed:
+https://github.com/abcreativeakshay/live-india-aqi-nowcast
+Added the Human-Centered Technology layer (Akshay's minor):
+personalised advice by group, "Why this AQI?" plain-language
+explanation, larger-text toggle and accessibility fixes.

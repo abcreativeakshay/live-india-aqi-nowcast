@@ -12,7 +12,19 @@
   <div class="wrap">
     <h1>Live India AQI Nowcast</h1>
     <p class="sub">Hourly air quality for 10 Indian cities · PM2.5 forecast · health advice</p>
+    <p class="meta">Human-Centered Technology: designed around people first — plain language, personalised health guidance, accessibility.</p>
     <p class="meta" id="updated">Loading live data…</p>
+    <div class="controls">
+      <label for="groupSelect">Advice for:</label>
+      <select id="groupSelect" aria-label="Who is this advice for">
+        <option value="everyone">Everyone</option>
+        <option value="children">Children</option>
+        <option value="elderly">Older adults</option>
+        <option value="sensitive">Asthma / heart patients</option>
+        <option value="outdoor">Outdoor workers &amp; athletes</option>
+      </select>
+      <button id="textSizeBtn" type="button" aria-pressed="false">Larger text</button>
+    </div>
   </div>
 </header>
 
@@ -30,7 +42,8 @@
     <div id="detailStats" class="stats"></div>
     <canvas id="chart" width="960" height="320"></canvas>
     <p class="note">PM2.5 (µg/m³): last 48 hours and next 24 hours. Dashed line = CPCB Moderate limit (60 µg/m³ PM2.5).</p>
-    <div id="advice" class="advice"></div>
+    <div id="advice" class="advice" aria-live="polite"></div>
+    <div id="why" class="why"></div>
   </section>
 
   <section class="panel">
