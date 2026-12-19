@@ -2,8 +2,9 @@
 
 Live air quality for 10 Indian cities with PM2.5 nowcasting — a real-world
 AI/ML + Big Data project: hourly ingestion into a partitioned lakehouse,
-Spark transforms, LightGBM forecasting, a Firebase backend, and a
-Vercel/Netlify frontend.
+Spark transforms, LightGBM forecasting, a Firebase Firestore backend
+(hourly ingest via GitHub Actions on the free Spark plan), and a
+Vercel frontend.
 
 **Live demo:** _deployment in progress (Vercel/Netlify)_
 **Author:** Akshay Biradar · Built in public — see [BUILD_IN_PUBLIC.md](BUILD_IN_PUBLIC.md)
@@ -44,13 +45,13 @@ CPCB stations (data.gov.in)┤
                            │
               ┌────────────┴────────────┐
               ▼                         ▼
-   Parquet lakehouse            Firebase Cloud Function
-   date=/city= partitions       (scheduled, asia-south1)
+   Parquet lakehouse            GitHub Actions (hourly)
+   date=/city= partitions       -> Firestore (asia-south1)
               │                         │
         Spark transforms          Firestore snapshots
         (daily aggregates,              │
          24h rolling means)             ▼
-              │                   HTTPS API functions
+              │                   Firestore snapshots
               ▼                         │
    LightGBM nowcast models              ▼
    (+6h, +24h PM2.5)        Frontend (Vercel / Netlify)
@@ -79,7 +80,7 @@ next to every number. See
 | Layer | Technology |
 |-------|------------|
 | Frontend | HTML/CSS/JS, canvas charts, deployed on **Vercel or Netlify** |
-| Backend | **Firebase** Cloud Functions (Python, asia-south1) + Firestore |
+| Backend | **Firebase Firestore** (asia-south1, Spark plan) + GitHub Actions hourly ingest; Cloud Functions code kept for a future Blaze upgrade |
 | ML | LightGBM, scikit-learn, pandas |
 | Big Data | Parquet lakehouse (partitioned), Apache Spark transforms |
 | Data | Open-Meteo Air Quality API (CAMS), CPCB via data.gov.in |
@@ -99,7 +100,7 @@ cd frontend && python -m http.server 8000   # open http://localhost:8000
 
 ```
 frontend/          static dashboard (Vercel/Netlify publish dir)
-backend/functions/ Firebase Cloud Functions (ingest + API)
+backend/functions/ Firebase Cloud Functions code (future Blaze path)
 backend/           Firestore rules + indexes
 ml/src/            NAQI math, data fetching, features, training
 ml/tests/          unit tests

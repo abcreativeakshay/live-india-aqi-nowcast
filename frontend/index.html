@@ -55,8 +55,8 @@
     <h2>How it works</h2>
     <p>Hourly pollutant and weather data are ingested into a partitioned lakehouse,
     transformed with Spark, and used to train LightGBM models that nowcast PM2.5
-    at +6h and +24h. A scheduled Firebase Cloud Function stores hourly snapshots
-    in Firestore; this frontend is deployed on Vercel/Netlify and reads live data
+    at +6h and +24h. Hourly snapshots are stored in Firebase Firestore
+    (asia-south1) via GitHub Actions; this frontend is deployed on Vercel and reads live data
     with a direct-API fallback so it never shows a blank page.</p>
     <p class="note">Sources: Open-Meteo Air Quality API (CAMS model), CPCB stations via
     data.gov.in. AQI shown is the Indian NAQI particulate estimate — see the GitHub
