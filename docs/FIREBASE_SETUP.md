@@ -5,6 +5,20 @@ The backend is Firebase: Cloud Functions (Python) + Firestore, region
 fallback); deploying the backend adds hourly snapshots, history and a
 read API.
 
+## Two backend paths (read this first)
+
+Cloud Functions (2nd gen) and scheduled functions require the **Blaze**
+(pay-as-you-go) plan. To keep this project at **₹0**, the default path is:
+
+- **Firestore** on the free Spark plan (asia-south1), and
+- **GitHub Actions** hourly ingestion
+  (`.github/workflows/hourly-ingest.yml`) writing snapshots to Firestore
+  with a service account stored as a repo secret.
+
+The Cloud Functions code in `backend/functions/` stays ready: if the
+project ever moves to Blaze, `firebase deploy --only functions` replaces
+the GitHub Actions scheduler with no frontend changes.
+
 ## One-time setup
 
 1. Create a project at https://console.firebase.google.com
@@ -41,3 +55,15 @@ read API.
 Snapshot fields: `city, time_ist, pm2_5, pm10, no2, ozone, aqi,
 category, dominant_pollutant, aqi_plus_6h, pm25_plus_24h, source,
 ingested_at_utc`.
+
+## Blaze-free hourly ingest (GitHub Actions)
+
+1. Firebase Console → Project settings → Service accounts →
+   Generate new private key (downloads a JSON — treat it as a password).
+2. GitHub repo → Settings → Secrets and variables → Actions →
+   New repository secret: name `FIREBASE_SERVICE_ACCOUNT`,
+   value = the full JSON file contents.
+3. Delete the downloaded JSON from your computer after saving the secret.
+4. Actions tab → "Hourly AQI ingest to Firestore" → Run workflow to test.
+   After that it runs hourly on its own and skips cleanly until the
+   secret exists.

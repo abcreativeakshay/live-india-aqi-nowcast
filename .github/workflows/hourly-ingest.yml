@@ -1,0 +1,45 @@
+name: Hourly AQI ingest to Firestore
+
+# Blaze-free backend path: GitHub Actions runs the hourly ingestion and
+# writes snapshots to Firestore with a service account stored as the
+# FIREBASE_SERVICE_ACCOUNT repository secret. Until that secret is set,
+# this workflow skips cleanly instead of failing every hour.
+# (The Firebase Cloud Function in backend/functions does the same job
+# if/when the project moves to the Blaze plan.)
+
+on:
+  schedule:
+    - cron: "5 * * * *"   # hourly, 5 minutes past the hour (UTC)
+  workflow_dispatch: {}
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secret is configured
+        id: check
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then
+            echo "FIREBASE_SERVICE_ACCOUNT secret not set yet - skipping."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.ready == 'true'
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        if: steps.check.outputs.ready == 'true'
+        run: pip install pandas numpy requests pyarrow firebase-admin
+      - name: Ingest and mirror to Firestore
+        if: steps.check.outputs.ready == 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > /tmp/firebase-sa.json
+          FIREBASE_CREDENTIALS=/tmp/firebase-sa.json python -m pipelines.ingest_hourly --past-days 2
+          rm -f /tmp/firebase-sa.json
