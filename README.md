@@ -6,7 +6,7 @@ Spark transforms, LightGBM forecasting, a Firebase backend, and a
 Vercel/Netlify frontend.
 
 **Live demo:** _deployment in progress (Vercel/Netlify)_
-**Author:** Akshay Biradar
+**Author:** Akshay Biradar · Built in public — see [BUILD_IN_PUBLIC.md](BUILD_IN_PUBLIC.md)
 
 ## What it does
 
