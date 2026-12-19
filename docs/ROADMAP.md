@@ -7,7 +7,9 @@
 - [x] Spark transform (daily aggregates, 24h rolling)
 - [x] Firebase backend code (scheduled ingest + read API + rules)
 - [x] Vercel/Netlify deploy config, CI, docs
-- [ ] Public GitHub repo + live frontend URL in README
+- [x] Public GitHub repo: github.com/abcreativeakshay/live-india-aqi-nowcast
+- [x] Firebase project + Firestore (asia-south1, Spark plan)
+- [ ] Live frontend URL in README (Vercel/Netlify)
 
 ## Phase 2 — Real station data + stronger model
 - [ ] data.gov.in API key → ingest CPCB station history directly

@@ -42,3 +42,9 @@ https://github.com/abcreativeakshay/live-india-aqi-nowcast
 Added the Human-Centered Technology layer (Akshay's minor):
 personalised advice by group, "Why this AQI?" plain-language
 explanation, larger-text toggle and accessibility fixes.
+
+**Update (same day, backend):** Firebase project
+`live-india-aqi-nowcast` created on the free Spark plan (no billing):
+Firestore in asia-south1 (Mumbai), production mode, web app registered,
+config wired into the frontend. Hourly ingest runs Blaze-free via
+GitHub Actions -> Firestore once the service-account secret is added.
